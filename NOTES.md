@@ -20,6 +20,7 @@ With multiple servers: all servers push to the same Redis stream, workers share 
 
 ## 4. What did I cut?
 
+- NEAR_MISS rule
 - No database — would use Postgres in production
 - No acknowledge endpoint, no frontend polish
 
