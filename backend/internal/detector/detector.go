@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"log"
+	"strings"
 	"sync"
 	"time"
 
@@ -202,7 +203,12 @@ func (d *Detector) checkIdle(frame model.TelemetryFrame, preceding []*model.Tele
 }
 
 func (d *Detector) buildAlert(frame model.TelemetryFrame, alertType, severity string, corroborations []string) model.Alert {
-	eventID := generateEventID(frame.TripID, alertType, frame.Seq)
+	// Extract event_id from snapshot URL if available (e.g., "/snapshots/evt_657a1de657b4b82c_road.png")
+	// This ensures we use the same ID as the files on disk.
+	eventID := extractEventID(frame.Cameras.RoadFacing.SnapshotUrl, frame.Cameras.DriverFacing.SnapshotUrl)
+	if eventID == "" {
+		eventID = generateEventID(frame.TripID, alertType, frame.Seq)
+	}
 	alertID := "alt_" + generateID(frame.FrameID, alertType)
 
 	// Determine snapshots.
@@ -255,6 +261,32 @@ func (d *Detector) buildAlert(frame model.TelemetryFrame, alertType, severity st
 		CorroboratedBy: corroborations,
 		Message:        "",
 	}
+}
+
+// extractEventID pulls the event ID from a snapshot URL like "/snapshots/evt_657a1de657b4b82c_road.png"
+func extractEventID(roadURL, driverURL *string) string {
+	urls := []*string{roadURL, driverURL}
+	for _, u := range urls {
+		if u == nil {
+			continue
+		}
+		// URL format: /snapshots/evt_XXXX_road.png or /snapshots/evt_XXXX_driver.png
+		s := *u
+		// Find "evt_" prefix
+		start := strings.Index(s, "evt_")
+		if start == -1 {
+			continue
+		}
+		// Find the last underscore before .png (separates event_id from camera type)
+		rest := s[start:] // "evt_657a1de657b4b82c_road.png"
+		// Find last "_" which separates event_id from "road" or "driver"
+		lastUnderscore := strings.LastIndex(rest, "_")
+		if lastUnderscore == -1 {
+			continue
+		}
+		return rest[:lastUnderscore] // "evt_657a1de657b4b82c"
+	}
+	return ""
 }
 
 func generateEventID(tripID, alertType string, seq int) string {
