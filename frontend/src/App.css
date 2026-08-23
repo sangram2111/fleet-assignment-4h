@@ -1,0 +1,273 @@
+/* Global styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.app-header {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 12px 24px;
+}
+
+.app-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.app-main {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.loading {
+  text-align: center;
+  padding: 48px;
+  color: #64748b;
+}
+
+/* Trips Page */
+.trips-page h1 {
+  margin-bottom: 16px;
+}
+
+.trips-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.trips-table th,
+.trips-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.trips-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.trips-table tr:hover {
+  background: #f8fafc;
+}
+
+.trips-table a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.trips-table a:hover {
+  text-decoration: underline;
+}
+
+.status {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-completed_with_incident {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-in_progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.badge.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.badge.high {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.badge.medium {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+.badge.low {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.no-alerts {
+  color: #94a3b8;
+}
+
+/* Trip Detail Page */
+.trip-detail-page h1 {
+  margin-bottom: 16px;
+}
+
+.trip-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+}
+
+.map-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Alert Panel */
+.alert-panel {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.alert-detail h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.severity-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.severity-tag.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.severity-tag.high {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.severity-tag.medium {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+.severity-tag.low {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.alert-detail dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.alert-detail dt {
+  font-weight: 600;
+  color: #475569;
+}
+
+.alert-detail dd {
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.snapshots {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.snapshot {
+  flex: 1;
+  min-width: 140px;
+}
+
+.snapshot h4 {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.snapshot img {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.no-snapshots {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #94a3b8;
+  text-align: center;
+}
